@@ -3,6 +3,7 @@
  * SPDX-FileCopyrightText: 2025-2026 Lutz Brückner <dev@kahuna.rocks>
  */
 
+import { globalTarget } from '#lib/app-target';
 import { action, manifestVersion, namespace, type NSPort } from '#lib/runtime';
 import {
     clearSettings,
@@ -27,13 +28,14 @@ export const messageListener = async (
     const type = msg.type;
     const tabId = port?.sender?.tab?.id;
     if (!tabId) return;
-
     if (type === 'saveSettings') {
         putSettings(msg.data);
         handleGlobalSettings(msg, port, contentPorts);
     } else if (type === 'requestSettings') {
         const values = await getSettings(msg.key);
-        port.postMessage({ type: 'obtainSettings', values, id: msg.id });
+        const answer = { type: 'obtainSettings', values, id: msg.id } as const;
+        port.postMessage(answer);
+        handleGlobalSettings(answer, port, contentPorts);
     } else if (type === 'requestTextinputWidths') {
         const widths = await getTextinputWidths();
         port.postMessage({ type: 'textinputWidthsResults', widths });
@@ -58,13 +60,25 @@ export const messageListener = async (
         injectExportImport(tabId);
     } else if (type === 'kahunaAlive') {
         activateActionIcon(tabId);
+        const values = await getSettings({
+            ...globalTarget,
+            subject: 'globals',
+            detail: '',
+        });
+        const answer = { type: 'obtainSettings', values, id: '123' } as const;
+        handleGlobalSettings(answer, port, contentPorts);
     } else {
         throw new Error(`Kahuna: Received unexpected message: ${msg.type}`);
     }
 };
 
 const handleGlobalSettings = (msg: Message, port: NSPort, contentPorts: PortMap) => {
-    if (msg.type === 'saveSettings' && msg.data.subject === 'globals') {
+    if (
+        (msg.type === 'saveSettings' && msg.data.subject === 'globals') ||
+        (msg.type === 'obtainSettings' &&
+            (Object.hasOwn(msg.values, 'ignoreDatabases') ||
+                Object.hasOwn(msg.values, 'dontNotifyEmpty')))
+    ) {
         // the contentscript should execute searchDatabases
         // to trigger an update of the database number in the action badge
         const tabId = port?.sender?.tab?.id;
@@ -72,6 +86,8 @@ const handleGlobalSettings = (msg: Message, port: NSPort, contentPorts: PortMap)
             const contentPort = contentPorts.get(tabId);
             if (contentPort) {
                 contentPort.postMessage(msg);
+            } else {
+                namespace.tabs.sendMessage(tabId, msg);
             }
         }
     }

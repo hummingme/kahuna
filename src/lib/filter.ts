@@ -268,7 +268,7 @@ export const isFilterValid = (val: string, filter: Filter) => {
 export const isIndexedFilter = (filter: BaseFilter) => {
     const { indexed, method, caseSensitive } = filter;
     if (indexed) {
-        if (method === 'notequal' && caseSensitive === true) return true;
+        if (method === 'notequal' && caseSensitive === false) return false;
         if (isIndexedMethod(method)) return true;
     }
     return false;

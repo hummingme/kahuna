@@ -30,10 +30,10 @@ export default class DataviewField extends Field {
             // before using the synchronous setter in super.init()
             this.state.value = await this.state.value.arrayBuffer();
         }
-        await super.init(requireVariables);
         if (isArrayBuffer(this.value.buffer)) {
             this.buffer = this.value.buffer;
         }
+        await super.init(requireVariables);
     }
     formView() {
         const { buffer, byteLength, byteOffset } = this.value;

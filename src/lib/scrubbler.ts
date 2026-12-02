@@ -138,14 +138,14 @@ const intialSettings: Omit<SettingObject, 'database'>[] =
     "table": "edits",
     "subject": "filters",
     "values": [
-      { "field": "artist_name", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false, datespan: false },
-      { "field": "track_name", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false },
-      { "field": "album_name", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false },
-      { "field": "album_artist_name", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false },
-      { "field": "artist_name_original", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false },
-      { "field": "track_name_original", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false },
-      { "field": "album_name_original", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false },
-      { "field": "album_artist_name_original", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false, datespan: false }
+        { "field": "artist_name", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false, datespan: false, isType: '', valueOptions: [], valueDisplay: 'autocomplete', valueMatching: 'startswith' },
+      { "field": "track_name", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false, isType: '', valueOptions: [], valueDisplay: 'autocomplete', valueMatching: 'startswith' },
+      { "field": "album_name", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false, isType: '', valueOptions: [], valueDisplay: 'autocomplete', valueMatching: 'startswith' },
+      { "field": "album_artist_name", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false, isType: '', valueOptions: [], valueDisplay: 'autocomplete', valueMatching: 'startswith' },
+      { "field": "artist_name_original", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false, isType: '', valueOptions: [], valueDisplay: 'autocomplete', valueMatching: 'startswith' },
+      { "field": "track_name_original", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false, isType: '', valueOptions: [], valueDisplay: 'autocomplete', valueMatching: 'startswith' },
+      { "field": "album_name_original", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false, isType: '', valueOptions: [], valueDisplay: 'autocomplete', valueMatching: 'startswith' },
+      { "field": "album_artist_name_original", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false, datespan: false, isType: '', valueOptions: [], valueDisplay: 'autocomplete', valueMatching: 'startswith' }
     ]
   },
   {
@@ -165,8 +165,8 @@ const intialSettings: Omit<SettingObject, 'database'>[] =
     "table": "jobs",
     "subject": "filters",
     "values": [
-      { "field": "job", "search": "", "indexed": true, "valid": true, "method": "equal", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false, datespan: false },
-      { "field": "state", "search": "", "indexed": true, "valid": true, "method": "equal", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false, datespan: false }
+      { "field": "job", "search": "", "indexed": true, "valid": true, "method": "equal", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false, datespan: false, isType: '', valueOptions: [], valueDisplay: 'autocomplete', valueMatching: 'startswith' },
+      { "field": "state", "search": "", "indexed": true, "valid": true, "method": "equal", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false, datespan: false, isType: '', valueOptions: [], valueDisplay: 'autocomplete', valueMatching: 'startswith' }
     ]
   },
   {
@@ -181,8 +181,8 @@ const intialSettings: Omit<SettingObject, 'database'>[] =
     "table": "loved",
     "subject": "filters",
     "values": [
-      { "field": "artist_name", "search": "", "indexed": false, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false, datespan: false },
-      { "field": "track_name", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false, datespan: false }
+      { "field": "artist_name", "search": "", "indexed": false, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false, datespan: false, isType: '', valueOptions: [], valueDisplay: 'autocomplete', valueMatching: 'startswith' },
+      { "field": "track_name", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false, datespan: false, isType: '', valueOptions: [], valueDisplay: 'autocomplete', valueMatching: 'startswith' }
     ]
   },
   {
@@ -201,11 +201,11 @@ const intialSettings: Omit<SettingObject, 'database'>[] =
     "table": "scrobbles",
     "subject": "filters",
     "values": [
-      { "field": "artist_name", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false },
-      { "field": "track_name", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false },
-      { "field": "album_name", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false },
-      { "field": "album_artist_name", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false },
-      { "field": "timestamp", "search": "", "indexed": true, "valid": true, "method": "above", "caseSensitive": true, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: 'date',  datespan: 'day' }
+      { "field": "artist_name", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false, isType: '', valueOptions: [], valueDisplay: 'autocomplete', valueMatching: 'startswith' },
+      { "field": "track_name", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false, isType: '', valueOptions: [], valueDisplay: 'autocomplete', valueMatching: 'startswith' },
+      { "field": "album_name", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false, isType: '', valueOptions: [], valueDisplay: 'autocomplete', valueMatching: 'startswith' },
+      { "field": "album_artist_name", "search": "", "indexed": true, "valid": true, "method": "startswith", "caseSensitive": false, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: false,  datespan: false, isType: '', valueOptions: [], valueDisplay: 'autocomplete', valueMatching: 'startswith' },
+      { "field": "timestamp", "search": "", "indexed": true, "valid": true, "method": "above", "caseSensitive": true, "includeBounds": false, "empty": [ "undefined", "null" ], datepicker: 'date',  datespan: 'day', isType: '', valueOptions: [], valueDisplay: 'autocomplete', valueMatching: 'startswith' }
     ]
   }
 ];

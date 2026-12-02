@@ -34,17 +34,17 @@ const ContentScript = class {
         };
     }
     init() {
+        this.#messenger.post({ type: 'kahunaAlive' });
         const boundSearchDatabases = this.searchDatabases.bind(this);
         setTimeout(boundSearchDatabases, 100); // early
         setTimeout(boundSearchDatabases, 3500); // when initialization should be finished
         setInterval(boundSearchDatabases, 15000); // recurring, every 15 second
-        this.#messenger.post({ type: 'kahunaAlive' });
     }
     defaultSettings(): ContentScriptSettings {
         return pickProperties(applicationDefaultOptions(), [
             'dontNotifyEmpty',
             'ignoreDatabases',
-        ]) as ContentScriptSettings;
+        ]);
     }
     async searchDatabases() {
         if (document.hidden === true) {

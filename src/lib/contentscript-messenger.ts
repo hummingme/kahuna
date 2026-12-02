@@ -6,14 +6,18 @@ import type { ContentScriptType } from '../contentscript';
 import { globalTarget } from '#lib/app-target';
 import { isGroupMessage } from './message-utils';
 import { postToBackground } from '#lib/post-background';
+import { namespace } from '#lib/runtime';
 import { uniqueId } from '#lib/utils';
 import { Message } from '#types';
 
 const ContentscriptMessenger = class {
     #actor;
+    #boundHandleBackgroundMessage;
     constructor(actor: ContentScriptType) {
         this.#actor = actor;
+        this.#boundHandleBackgroundMessage = this.handleBackgroundMessage.bind(this);
         window.addEventListener('message', this.handleInjectedMessage.bind(this));
+        namespace.runtime.onMessage.addListener(this.#boundHandleBackgroundMessage);
     }
     init() {
         this.post({
@@ -42,8 +46,7 @@ const ContentscriptMessenger = class {
         }
     }
     post(message: Message) {
-        const handler = this.handleBackgroundMessage.bind(this);
-        postToBackground(message, handler);
+        postToBackground(message, this.#boundHandleBackgroundMessage, 'content');
     }
 };
 

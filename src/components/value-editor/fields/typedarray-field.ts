@@ -41,10 +41,10 @@ export default abstract class TypedArrayField extends Field {
             // before using the synchronous setter in super.init()
             this.state.value = await value.arrayBuffer();
         }
-        await super.init(requireVariables);
         if (isLargeValue(this) && inputMethods(type).includes('code')) {
             this.inputMethod = 'code';
         }
+        await super.init(requireVariables);
     }
     formView() {
         const value = this.toFormValue() || '';

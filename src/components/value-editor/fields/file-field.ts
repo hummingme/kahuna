@@ -27,8 +27,8 @@ export default class FileField extends Field {
     nodeSaveIcon: Ref<HTMLInputElement> = createRef();
     buffer: ArrayBuffer = new ArrayBuffer(0);
     override async init(requireVariables: () => RequiredVariables) {
-        await super.init(requireVariables);
         this.buffer = await this.value.arrayBuffer();
+        await super.init(requireVariables);
         this.codearea?.updateCode();
     }
     formView() {

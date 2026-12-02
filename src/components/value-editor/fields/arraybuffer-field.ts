@@ -34,8 +34,8 @@ export default class ArraybufferField extends Field {
             // before using the synchronous setter in super.init()
             this.state.value = await this.state.value.arrayBuffer();
         }
-        await super.init(requireVariables);
         this.buffer = this.value;
+        await super.init(requireVariables);
     }
     formView() {
         const { byteLength, maxByteLength } = this.value;

@@ -6,11 +6,12 @@
 import { messageListener } from '#lib/background';
 import { action, namespace, type NSPort } from '#lib/runtime';
 
-type PortMap = Map<number, NSPort>;
+const contentPorts: Map<number, NSPort> = new Map();
 
-const tabsReady: Set<number> = new Set();
-const mainPorts: PortMap = new Map();
-const contentPorts: PortMap = new Map();
+let tabsReady: Set<number> = new Set();
+(async () => {
+    tabsReady = await retrieveTabsReady();
+})();
 
 // the extensions action icon got clicked
 action.onClicked.addListener(async (tab) => {
@@ -19,8 +20,7 @@ action.onClicked.addListener(async (tab) => {
     }
     const tabId = tab.id;
     if (tabsReady.has(tabId)) {
-        const port = mainPorts.get(tabId);
-        if (port) port.postMessage({ type: 'toggleVisibility' });
+        await namespace.tabs.sendMessage(tabId, { type: 'toggleVisibility', tabId });
     } else {
         try {
             await chrome.scripting.executeScript({
@@ -30,30 +30,48 @@ action.onClicked.addListener(async (tab) => {
         } catch (err) {
             throw Error(`browser action failed: ${err}`, { cause: err });
         }
-        tabsReady.add(tabId);
+        addToTabsReady(tabId);
     }
 });
 
 namespace.tabs.onUpdated.addListener((tabId, changeInfo) => {
     if (changeInfo?.status === 'complete') {
-        tabsReady.delete(tabId);
+        deleteFromTabsReady(tabId);
     }
 });
 
 namespace.runtime.onConnect.addListener((port) => {
     if (!port?.sender?.tab?.id) return;
     const tabId = port.sender.tab.id;
-    if (port.name === 'main') {
-        mainPorts.set(tabId, port);
-    } else {
+    if (port.name === 'content') {
         contentPorts.set(tabId, port);
     }
     port.onMessage.addListener(messageListener.bind(null, port, contentPorts));
     port.onDisconnect.addListener((port) => {
-        if (port.name === 'main') {
-            mainPorts.delete(tabId);
-        } else {
+        if (port.name === 'content') {
             contentPorts.delete(tabId);
         }
     });
 });
+
+async function retrieveTabsReady(): Promise<Set<number>> {
+    const tabsReady = (await namespace.storage.session.get('tabsReady'))?.['tabsReady'];
+    if (Array.isArray(tabsReady) && tabsReady.every((entry) => Number.isInteger(entry))) {
+        return new Set(tabsReady);
+    }
+    return new Set();
+}
+
+function storeTabsReady() {
+    namespace.storage.session.set({ tabsReady: [...tabsReady.values()] });
+}
+
+function addToTabsReady(tabId: number) {
+    tabsReady.add(tabId);
+    storeTabsReady();
+}
+
+function deleteFromTabsReady(tabId: number) {
+    tabsReady.delete(tabId);
+    storeTabsReady();
+}

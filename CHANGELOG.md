@@ -1,3 +1,10 @@
+# v1.7.1
+- Released on 2026/12/02
+- Chromium bugfix: Store the tabs in which Kahuna is running while the background worker is sleeping, so that the extension overlay can still be toggled after waking up.
+- Fixed the application of "not equal" filters when the "case sensitive" option is disabled
+- ValueEditor: Fixed the initialization of Blob values to ensure that the complete value is available when using the "javascript code" input method.
+- The number of databases shown in the notification badge is updated again when the settings for ignored databases are changed in the configuration.
+
 # v1.7.0
 - Released on 2026/11/08
 - Added a JavaScript console in a separate layer, accessible via a menu bar icon, replacing the JavaScript textarea below the Datatable grid.
@@ -26,6 +33,14 @@
 - Changed the codeExecutionMethod option in the behavior configuration to not display a selectbox if no code execution methods are allowed. 
 - Removed the displayCodearea and codeareaPlaceholder from the behavior configuration options.
 - The TypeScript target library `es2025` is now used, and therefore the minimum required browser versions have been increased to Firefox 134 and Chrome 128.
+
+# v1.6.2
+- released on 2026/08/19
+- bugfix: the data and database import in Dexie format was fixed for Firefox browser.
+
+# v1.6.1
+- released on 2026/07/22
+- bugfix: ensure that when editing data values, the correct column is updated, even if there are hidden columns.
 
 # v1.6.0
 - released on 2026/07/14

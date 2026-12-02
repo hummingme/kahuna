@@ -5,6 +5,7 @@
 
 import { isGroupMessage, isTopicInGroup } from '#lib/message-utils';
 import { postToBackground } from '#lib/post-background';
+import { namespace } from '#lib/runtime';
 import { Message, MessageTopic } from '#types';
 
 type Handler = { (message: Message): void | Promise<void> };
@@ -14,6 +15,7 @@ const Messenger = class {
     #handlers: Map<MessageTopic, Handler[]> = new Map();
     constructor() {
         window.addEventListener('message', this.handleContentMessage.bind(this));
+        namespace.runtime.onMessage.addListener(this.handleBackgroundMessage.bind(this));
     }
     set worker(worker: Worker | null) {
         this.#worker = worker;
@@ -76,7 +78,7 @@ const Messenger = class {
     post(message: Message) {
         if (isTopicInGroup('toBackground', message.type)) {
             const handler = this.handleBackgroundMessage.bind(this);
-            postToBackground(message, handler);
+            postToBackground(message, handler, 'main');
         } else if (isTopicInGroup('toWorker', message.type)) {
             if (this.#worker) {
                 this.#worker.postMessage(message);

@@ -9,7 +9,6 @@ import { action, namespace, NSPort } from '#lib/runtime';
 type PortMap = Map<number, NSPort>;
 
 const tabsReady: Set<number> = new Set();
-const mainPorts: PortMap = new Map();
 const contentPorts: PortMap = new Map();
 
 // the extensions action icon got clicked
@@ -23,8 +22,7 @@ action.onClicked.addListener(async (tab, info?) => {
     }
     const tabId = tab.id;
     if (tabsReady.has(tabId)) {
-        const port = mainPorts.get(tabId);
-        if (port) port.postMessage({ type: 'toggleVisibility' });
+        await namespace.tabs.sendMessage(tabId, { type: 'toggleVisibility', tabId });
     } else {
         try {
             await browser.tabs.executeScript({
@@ -49,16 +47,12 @@ namespace.tabs.onUpdated.addListener(
 namespace.runtime.onConnect.addListener((port) => {
     if (!port?.sender?.tab?.id) return;
     const tabId = port.sender.tab.id;
-    if (port.name === 'main') {
-        mainPorts.set(tabId, port);
-    } else {
+    if (port.name === 'content') {
         contentPorts.set(tabId, port);
     }
     port.onMessage.addListener(messageListener.bind(null, port, contentPorts));
     port.onDisconnect.addListener((port) => {
-        if (port.name === 'main') {
-            mainPorts.delete(tabId);
-        } else {
+        if (port.name === 'content') {
             contentPorts.delete(tabId);
         }
     });

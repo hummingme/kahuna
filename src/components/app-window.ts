@@ -138,8 +138,10 @@ const AppWindow = class {
         this.show();
     }
     createHost() {
+        document.querySelector('body > div#kahuna-host')?.remove(); // remove any relics
         const host = document.createElement('div');
         host.setAttribute('tabindex', '0');
+        host.setAttribute('id', 'kahuna-host');
         Object.assign(host.style, {
             display: 'block',
             position: 'fixed',

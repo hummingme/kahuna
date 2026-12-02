@@ -271,19 +271,21 @@ const FilterFieldsConfig = class {
         const checkboxes = [];
         if (this.shouldHaveDatepickerOption(filter)) {
             checkboxes.push(
-                this.optionCheckbox('datepicker', this.optionDatepickerLabel(idx), idx),
-            );
-        }
-        if (this.shouldHaveSpanOption(filter)) {
-            checkboxes.push(this.optionCheckbox('datespan', datespanLabel(filter), idx));
-        }
-        for (const checkbox of this.relatedOptionCheckboxes(filter)) {
-            checkboxes.push(
                 this.optionCheckbox(
-                    ...(checkbox as [keyof FilterDefaultOptions, string]),
+                    'datepicker',
+                    this.optionDatepickerLabel(idx),
+                    null,
                     idx,
                 ),
             );
+        }
+        if (this.shouldHaveSpanOption(filter)) {
+            checkboxes.push(
+                this.optionCheckbox('datespan', datespanLabel(filter), null, idx),
+            );
+        }
+        for (const cb of this.relatedOptionCheckboxes(filter)) {
+            checkboxes.push(this.optionCheckbox(...cb, idx));
         }
         if (filter.method === 'empty') {
             checkboxes.push(this.emptyOptionCheckbox('undefined', 'undefined', idx));
@@ -294,17 +296,24 @@ const FilterFieldsConfig = class {
         }
         return checkboxes;
     }
-    relatedOptionCheckboxes(filter: Filter) {
-        const { field, method } = filter;
+    relatedOptionCheckboxes(
+        filter: Filter,
+    ): [keyof FilterDefaultOptions, string, string | null][] {
+        const { caseSensitive, field, method } = filter;
         if (
             field !== '*key*' &&
             !filter.datepicker &&
             caseSensitiveMethods.includes(method)
         ) {
-            return [['caseSensitive', 'case sensitive']];
+            const className =
+                this[state].markUnindexed && !caseSensitive && method === 'notequal'
+                    ? 'warn'
+                    : null;
+
+            return [['caseSensitive', 'case sensitive', className]];
         }
         if (['below', 'above'].includes(method)) {
-            return [['includeBounds', 'include bounds']];
+            return [['includeBounds', 'include bounds', null]];
         }
         return [];
     }
@@ -332,6 +341,7 @@ const FilterFieldsConfig = class {
     optionCheckbox(
         name: keyof FilterDefaultOptions,
         label: string | TemplateResult,
+        className: string | null,
         idx: number,
     ) {
         const checked = !!this[state].filters[idx][name];
@@ -340,6 +350,7 @@ const FilterFieldsConfig = class {
             label,
             checked,
             liveValue: true,
+            class: className,
             '@change': this.checkboxChanged.bind(this, idx, name),
         });
     }

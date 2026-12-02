@@ -12,24 +12,28 @@ let backgroundPort: NSPort | null = null;
 export async function postToBackground(
     message: Message,
     handler: (msg: unknown) => void,
+    realm: 'main' | 'content',
 ) {
-    const port = await ensureBackgroundConnection(handler);
+    const port = await ensureBackgroundConnection(handler, realm);
     if (!port) return;
     try {
         port.postMessage(message);
     } catch (_error) {
         // port dead, retry...
         backgroundPort = null;
-        postToBackground(message, handler);
+        postToBackground(message, handler, realm);
     }
 }
 
-async function ensureBackgroundConnection(handler: (msg: unknown) => void) {
+async function ensureBackgroundConnection(
+    handler: (msg: unknown) => void,
+    realm: 'main' | 'content',
+) {
     if (backgroundPort) {
         return backgroundPort;
     }
     try {
-        backgroundPort = namespace.runtime.connect({ name: 'main' });
+        backgroundPort = namespace.runtime.connect({ name: realm });
         backgroundPort.onMessage.addListener(handler);
         backgroundPort.onDisconnect.addListener(() => {
             backgroundPort = null;

@@ -266,9 +266,12 @@ export default class ApplicationConfig extends Config {
         }
     }
     addIgnoredDatabaseReady(event: Event) {
+        const input = event.target;
+        if (!(input instanceof HTMLInputElement)) return;
+
         tooltip.close();
-        const target = event.target as HTMLInputElement;
-        const name = unescapeString(target.value.trim());
+        const name = unescapeString(input.value.trim());
+
         if (
             name.length > 0 &&
             Array.isArray(this.state.ignoreDatabases) &&
@@ -276,6 +279,7 @@ export default class ApplicationConfig extends Config {
         ) {
             this.state.ignoreDatabases.push(name);
             this.saveSettings();
+            input.value = '';
         }
     }
     exportSettings() {
